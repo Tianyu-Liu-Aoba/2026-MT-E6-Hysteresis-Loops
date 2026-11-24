@@ -39,13 +39,12 @@ data = pd.read_csv('mu_0-new.csv', index_col='Time', skiprows=[1,2])
 
 
 #Erorrs in the gradient from measurements
-var_values = cp.array([Rp, Rs, C, Ri, Np, Ns, Lp, rs])
-var_errors = cp.array([ERp, ERs, EC, ERi, ENp, ENs, ELp, Ers])
-powers = cp.array([1, 1, 1, 1, 1, 1, 1, 2]) #powers of the variables in the gradient formula
+var_values = cp.array([Rp, C, Ri, Np, Ns, Lp, rs])
+var_errors = cp.array([ERp, EC, ERi, ENp, ENs, ELp, Ers])
+powers = cp.array([1, 1, 1, 1, 1, 1, 2]) #powers of the variables in the gradient formula
 
 #Calculating the error
 #Defining the error function
-
 def frac_err(eps, x, power):
     return (power * eps / x)**2
 
@@ -73,7 +72,7 @@ c = coeff[1]
 m_plot = m.get()
 c_plot = c.get()
 
-m_err = np.sqrt(error[0,0] + m * frac_err_total**2)
+m_err = np.sqrt(error[0,0] + (m_plot * frac_err_total)**2)
 print(f"Linear fit: y = ({m_plot} ± {m_err})x + ({c_plot} ± {np.sqrt(error[1,1])})")
 
 #print(f"Linear fit: y = ({m})x + ({c})")
@@ -90,7 +89,7 @@ plt.axline(p1, p2, label='Linear fit', color='red')
 #plt.title('Channel B vs Channel A')
 plt.xlabel(r'$H$ ($Am^{-1}$)')
 plt.ylabel(r'$B$ ($T$)')
-plt.legend()
-plt.grid()
+#plt.legend()
+#plt.grid()
 plt.savefig('mu_0_plot-new-HB-cupy.png', dpi=600)
 #plt.show()
