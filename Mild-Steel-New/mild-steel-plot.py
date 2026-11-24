@@ -60,7 +60,7 @@ files = sorted(folder_path.glob("*.csv"))
 batch_size = 1
 
 #Initialising lists to store the results
-mean_area = []
+area_results = cp.array([])
 
 for i in range(0, len(files), batch_size):
     batch_files = files[i : i + batch_size]
@@ -106,7 +106,8 @@ for i in range(0, len(files), batch_size):
     B_next = cp.roll(B_cycles, -1, axis=1)
 
     area = cp.abs(cp.sum(H_cycles * B_next - H_next * B_cycles, axis=1) / 2)
-    mean_area.append((cp.mean(area).get()).item())
+    #print(area)
+    area_results = cp.append(area, area_results)
 
     # Perform a linear fit
     #coeff, error = cp.polyfit(H,B,1,cov=True)
@@ -140,4 +141,5 @@ for i in range(0, len(files), batch_size):
 # plt.savefig('Mild-Steel.png', dpi=600)
 # # #plt.show()
 
-print("Mean area of B-H loop:", np.mean(mean_area))
+print("Mean area of B-H loop:", cp.mean(area_results).get())
+print("Standard deviation of area of B-H loop:", cp.std(area_results).get())
