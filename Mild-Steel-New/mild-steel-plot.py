@@ -61,6 +61,14 @@ batch_size = 1
 
 #Initialising lists to store the results
 area_results = cp.array([])
+#Results for the regression line and errors
+m_results = cp.array([])
+c_results = cp.array([])
+reg_err_results = cp.array([])
+
+m2_results = cp.array([])
+c2_results = cp.array([])
+reg_err_results2 = cp.array([])
 
 for i in range(0, len(files), batch_size):
     batch_files = files[i : i + batch_size]
@@ -98,7 +106,7 @@ for i in range(0, len(files), batch_size):
     num_cycles = len(time) // smp_per_cycle
 
     #Reshape the arrrays to contain only complete cycles
-    #Shoelace formu;a 2*area = sum(x1y2-x2y1))
+    #Shoelace formula 2*area = sum(x1y2-x2y1))
     H_cycles = H[:num_cycles * smp_per_cycle].reshape(num_cycles, smp_per_cycle)
     B_cycles = B[:num_cycles * smp_per_cycle].reshape(num_cycles, smp_per_cycle)
 
@@ -109,37 +117,86 @@ for i in range(0, len(files), batch_size):
     #print(area)
     area_results = cp.append(area, area_results)
 
-    # Perform a linear fit
-    #coeff, error = cp.polyfit(H,B,1,cov=True)
-    #m = coeff[0]
-    #c = coeff[1]
-    #m_plot = m.get()
-    #c_plot = c.get()
+    #Defing the region of linear fit from eyeballing the plot
+    H1_min = -1000.0
+    H1_max = 15000.0
+    B1_min = -0.3
+    B1_max = 0.4
+    filter1 = (H >= H1_min) & (H <= H1_max) & (B >= B1_min) & (B <= B1_max)
+    H1_fit = H[filter1]
+    B1_fit = B[filter1]
 
-    #m_err = np.sqrt(error[0,0] + (m_plot * frac_err_total)**2)
-    #m_err = np.sqrt( m * frac_err_total**2)
-    #print(f"Linear fit: y = ({m_plot} ± {m_err})x + ({c_plot} ± {np.sqrt(error[1,1])})")
+    H2_min = -10000.0
+    H2_max = 000.0
+    B2_min = -1.0
+    B2_max = 1.0
+    filter2 = (H >= H2_min) & (H <= H2_max) & (B >= B2_min) & (B <= B2_max)
+    H2_fit = H[filter2]
+    B2_fit = B[filter2]
 
-    #print(f"Linear fit: y = ({m})x + ({c})")
+    # Perform a linear fit on the fist linear region
+    coeff, error = cp.polyfit(H1_fit,B1_fit,1,cov=True)
+    m = coeff[0]
+    c = coeff[1]
+    m_results = cp.append(m, m_results)
+    c_results = cp.append(c, c_results)
+    reg_err = error[0,0]
+    reg_err_results = cp.append(reg_err, reg_err_results)
 
-    def linear_fit(x, a, b):
-        return a * x + b
-
+    #And the second linear region...
+    coeff2, error2 = cp.polyfit(H2_fit,B2_fit,1,cov=True)
+    m2 = coeff2[0]
+    c2 = coeff2[1]
+    m2_results = cp.append(m2, m2_results)
+    c2_results = cp.append(c2, c2_results)
+    reg_err2 = error2[0,0]
+    reg_err_results2 = cp.append(reg_err2, reg_err_results2)
+    
     #Only Commenting out these lines for plotting.
-    # H_plot = H.get()
-    # B_plot = B.get()
-    # time_plot = time.get()
-    #p1 = (H_plot.min(), linear_fit(H_plot.min(), m_plot, c_plot))
-    #p2 = (H_plot.max(), linear_fit(H_plot.max(), m_plot, c_plot))
-#     plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
-# #     #plt.axline(p1, p2, label='Linear fit', color='red')
-# #plt.title('Channel B vs Channel A')
-# plt.xlabel(r'$H$ ($Am^{-1}$)')
-# plt.ylabel(r'$B$ ($T$)')
-# # plt.legend()
-# # plt.grid()
-# plt.savefig('Mild-Steel.png', dpi=600)
-# # #plt.show()
+    H_plot = H.get()
+    B_plot = B.get()
+    plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
 
+#Presenting the results on the loop
 print("Mean area of B-H loop:", cp.mean(area_results).get())
-print("Standard deviation of area of B-H loop:", cp.std(area_results).get())
+print("Standard deviation of the mean area of B-H loop:", (cp.std(area_results)/len(area_results)).get())
+
+#Carrying out the error calculation for the gradient and y-intercept
+m_final = cp.mean(m_results)
+c_final = cp.mean(c_results)
+reg_err_final = cp.mean(reg_err_results)
+err_m = cp.sqrt(reg_err_final + (m_final * reg_err_final)**2)
+err_c = cp.sqrt((cp.std(c_results)/cp.sqrt(len(c_results)))**2 + reg_err_final**2)
+
+m_final2 = cp.mean(m2_results)
+c_final2 = cp.mean(c2_results)
+reg_err_final2 = cp.mean(reg_err_results2)
+err_m2 = cp.sqrt(reg_err_final2 + (m_final2 * reg_err_final2)**2)
+err_c2 = cp.sqrt((cp.std(c2_results)/cp.sqrt(len(c2_results)))**2 + reg_err_final2**2)
+
+mplot = m_final.item()
+cplot = c_final.item()
+
+print(f"m = {m_final.get()} ± {err_m.get()}")
+print(f"mu = {m_final.get()/mu0} ± {err_m.get()/mu0}")
+print(f"c = {c_final.get()} ± {err_c.get()}")
+print(f"m2 = {m_final2.get()} ± {err_m2.get()}")
+print(f"mu2 = {m_final2.get()/mu0} ± {err_m2.get()/mu0}")
+print(f"c2 = {c_final2.get()} ± {err_c2.get()}")
+
+def linear_fit(x, a, b):
+    return a * x + b
+
+p1 = (H1_min, linear_fit(H1_min, mplot, cplot))
+p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
+p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
+p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
+plt.axline(p1, p2, label='Linear fit', color='red')
+plt.axline(p3, p4, label='Linear fit', color='red')
+#plt.title('Channel B vs Channel A')
+plt.xlabel(r'$H$ ($Am^{-1}$)')
+plt.ylabel(r'$B$ ($T$)')
+# plt.legend()
+# plt.grid()
+plt.savefig('Mild-Steel.png', dpi=600)
+# #plt.show()
