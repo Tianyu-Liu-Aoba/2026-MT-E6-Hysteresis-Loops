@@ -117,11 +117,11 @@ for i in range(0, len(files), batch_size):
     #print(area)
     area_results = cp.append(area, area_results)
 
-    #Defing the region of linear fit from eyeballing the plot
-    H1_min = -1000.0
-    H1_max = 15000.0
-    B1_min = -0.3
-    B1_max = 0.4
+    #Defining the region of linear fit from eyeballing the plot
+    H1_min = 000.0
+    H1_max = 10000.0
+    B1_min = -0.5
+    B1_max = 0.5
     filter1 = (H >= H1_min) & (H <= H1_max) & (B >= B1_min) & (B <= B1_max)
     H1_fit = H[filter1]
     B1_fit = B[filter1]
@@ -151,7 +151,7 @@ for i in range(0, len(files), batch_size):
     c2_results = cp.append(c2, c2_results)
     reg_err2 = error2[0,0]
     reg_err_results2 = cp.append(reg_err2, reg_err_results2)
-    
+
     #Only Commenting out these lines for plotting.
     H_plot = H.get()
     B_plot = B.get()
@@ -165,14 +165,14 @@ print("Standard deviation of the mean area of B-H loop:", (cp.std(area_results)/
 m_final = cp.mean(m_results)
 c_final = cp.mean(c_results)
 reg_err_final = cp.mean(reg_err_results)
-err_m = cp.sqrt(reg_err_final + (m_final * reg_err_final)**2)
-err_c = cp.sqrt((cp.std(c_results)/cp.sqrt(len(c_results)))**2 + reg_err_final**2)
+err_m = cp.sqrt(reg_err_final + (m_final.item() * frac_err_total)**2)
+err_c = cp.sqrt((cp.std(c_results)/cp.sqrt(len(c_results)))**2 + frac_err_total**2)
 
 m_final2 = cp.mean(m2_results)
 c_final2 = cp.mean(c2_results)
 reg_err_final2 = cp.mean(reg_err_results2)
-err_m2 = cp.sqrt(reg_err_final2 + (m_final2 * reg_err_final2)**2)
-err_c2 = cp.sqrt((cp.std(c2_results)/cp.sqrt(len(c2_results)))**2 + reg_err_final2**2)
+err_m2 = cp.sqrt(reg_err_final2 + (m_final2.item() * frac_err_total)**2)
+err_c2 = cp.sqrt((cp.std(c2_results)/cp.sqrt(len(c2_results)))**2 + frac_err_total**2)
 
 mplot = m_final.item()
 cplot = c_final.item()
@@ -192,7 +192,7 @@ p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
 p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
 p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
 plt.axline(p1, p2, label='Linear fit', color='red')
-plt.axline(p3, p4, label='Linear fit', color='red')
+plt.axline(p3, p4, label='Linear fit', color='orange')
 #plt.title('Channel B vs Channel A')
 plt.xlabel(r'$H$ ($Am^{-1}$)')
 plt.ylabel(r'$B$ ($T$)')
