@@ -31,18 +31,20 @@ ELp = 0.05e-2
 
 
 #Sample properties
-rs = 3.150e-3/2 #Metres, radius of the secondary coil
-Ers = 0.005e-3/2
+a = 0.67e-3/2 #Metres
+b = 4.500e-3/2 #Metres, the secondary coil is a cuboid
+era = 0.005e-3/2
+erb = 0.005e-3/2
 
 #Calculated variables
-As = np.pi * rs**2 #m^2, cross-sectional area of the steel core
+As = a * b #m^2, cross-sectional area of the steel core
 
 
 
 #Erorrs in the gradient from measurements
-var_values = cp.array([Rp, C, Ri, Np, Ns, Lp, rs])
-var_errors = cp.array([ERp, EC, ERi, ENp, ENs, ELp, Ers])
-powers = cp.array([1, 1, 1, 1, 1, 1, 2]) #powers of the variables in the gradient formula
+var_values = cp.array([Rp, C, Ri, Np, Ns, Lp, a, b])
+var_errors = cp.array([ERp, EC, ERi, ENp, ENs, ELp, era, erb])
+powers = cp.array([1, 1, 1, 1, 1, 1, 1, 1]) #powers of the variables in the gradient formula
 
 #Calculating the error
 #Defining the error function
@@ -55,7 +57,7 @@ print(f"Total fractional error: {frac_err_total}")
 #data = pd.read_csv('mu_0-new.csv', index_col='Time', skiprows=[1,2])
 
 #Importing data
-folder_path = Path("D:/Practicals/Part IB-MT/E6/Mild-Steel-New")
+folder_path = Path("D:/Practicals/Part IB-MT/E6/Sample Measurements/transformer-iron-new")
 files = sorted(folder_path.glob("*.csv"))
 batch_size = 1
 
@@ -80,7 +82,7 @@ for i in range(0, len(files), batch_size):
 
     #Channel A (Vx) is in volts, and Channel B (Vy) is in millivolts in the mu_0 plot
     Vx_raw = cp.asarray(data['Channel A'].to_numpy())
-    Vy_raw = cp.asarray(data['Channel B'].to_numpy())
+    Vy_raw = cp.asarray(pd.to_numeric(data['Channel B'], errors='coerce').to_numpy()/1000)
     time_raw = cp.asarray(data['Time'].to_numpy()/1000)
 
     valid = cp.isfinite(Vx_raw) & cp.isfinite(Vy_raw)
@@ -119,17 +121,17 @@ for i in range(0, len(files), batch_size):
 
     #Defining the region of linear fit from eyeballing the plot
     H1_min = 000.0
-    H1_max = 10000.0
-    B1_min = -0.5
-    B1_max = 0.5
+    H1_max = 5000.0
+    B1_min = -2.5
+    B1_max = 2.5
     filter1 = (H >= H1_min) & (H <= H1_max) & (B >= B1_min) & (B <= B1_max)
     H1_fit = H[filter1]
     B1_fit = B[filter1]
 
-    H2_min = -10000.0
+    H2_min = -5000.0
     H2_max = 000.0
-    B2_min = -1.0
-    B2_max = 1.0
+    B2_min = -2.5
+    B2_max = 2.5
     filter2 = (H >= H2_min) & (H <= H2_max) & (B >= B2_min) & (B <= B2_max)
     H2_fit = H[filter2]
     B2_fit = B[filter2]
@@ -155,7 +157,11 @@ for i in range(0, len(files), batch_size):
     #Only Commenting out these lines for plotting.
     H_plot = H.get()
     B_plot = B.get()
-    plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
+
+    # plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
+    
+    cp.cuda.get_current_stream().synchronize()
+    cp.get_default_memory_pool().free_all_blocks()
 
 #Presenting the results on the loop
 print("Mean area of B-H loop:", cp.mean(area_results).get())
@@ -187,16 +193,29 @@ print(f"c2 = {c_final2.get()} ± {err_c2.get()}")
 def linear_fit(x, a, b):
     return a * x + b
 
-p1 = (H1_min, linear_fit(H1_min, mplot, cplot))
-p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
-p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
-p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
-plt.axline(p1, p2, label='Linear fit', color='red')
-plt.axline(p3, p4, label='Linear fit', color='orange')
-#plt.title('Channel B vs Channel A')
-plt.xlabel(r'$H$ ($Am^{-1}$)')
-plt.ylabel(r'$B$ ($T$)')
-# plt.legend()
-# plt.grid()
-plt.savefig('Mild-Steel.png', dpi=600)
-# #plt.show()
+# p1 = (H1_min, linear_fit(H1_min, mplot, cplot))
+# p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
+# p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
+# p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
+# plt.axline(p1, p2, label='Linear fit', color='red')
+# plt.axline(p3, p4, label='Linear fit', color='orange')
+# #plt.title('Channel B vs Channel A')
+# plt.xlabel(r'$H$ ($Am^{-1}$)')
+# plt.ylabel(r'$B$ ($T$)')
+# # plt.legend()
+# # plt.grid()
+# plt.savefig('Transformer-iron.png', dpi=600)
+# # #plt.show()
+
+savedata = pd.DataFrame({
+    'area': [cp.mean(area_results).get()],
+    'std_area': [(cp.std(area_results)/len(area_results)).get()],
+    'mu': [m_final.get()/mu0],
+    'mu_err': [err_m.get()/mu0],
+    'c': [c_final.get()],
+    'mu2': [m_final2.get()/mu0],
+    'mu2_err': [err_m2.get()/mu0],
+    'c2': [c_final2.get()]
+})
+
+savedata.to_csv('Transformer-iron-results.csv', index=False)
