@@ -80,7 +80,7 @@ print(f"Linear fit: y = ({m_plot} ± {m_err})x + ({c_plot} ± {np.sqrt(error[1,1
 def linear_fit(x, a, b):
     return a * x + b
 
-savedata = pd.DataFrame([{'mu_0': m_plot, 'c': c_plot}])
+savedata = pd.DataFrame([{'mu_0': m_plot, 'err_mu_0': m_err, 'c': c_plot}, {'err_c': np.sqrt(error[1,1])}])
 savedata.to_csv('mu_0-new-results.csv', index=False)
 
 # p1 = (H_plot.min(), linear_fit(H_plot.min(), m_plot, c_plot))
