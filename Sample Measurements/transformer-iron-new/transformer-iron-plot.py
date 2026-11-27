@@ -30,8 +30,8 @@ ENs = 1
 
 
 #Sample properties
-a = 0.67e-3/2 #Metres
-b = 4.500e-3/2 #Metres, the secondary coil is a cuboid
+a = 0.67e-3 #Metres
+b = 4.500e-3 #Metres, the secondary coil is a cuboid
 era = 0.005e-3/2
 erb = 0.005e-3/2
 
@@ -127,18 +127,18 @@ for i in range(0, len(files), batch_size):
     area_results = cp.append(area, area_results)
 
     #Defining the region of linear fit from eyeballing the plot
-    H1_min = 000.0
+    H1_min = 1000.0
     H1_max = 5000.0
-    B1_min = -2.5
-    B1_max = 2.5
+    B1_min = -0.5
+    B1_max = 1.0
     filter1 = (H >= H1_min) & (H <= H1_max) & (B >= B1_min) & (B <= B1_max)
     H1_fit = H[filter1]
     B1_fit = B[filter1]
 
     H2_min = -5000.0
-    H2_max = 000.0
-    B2_min = -2.5
-    B2_max = 2.5
+    H2_max = -1000.0
+    B2_min = -1.0
+    B2_max = 1.0
     filter2 = (H >= H2_min) & (H <= H2_max) & (B >= B2_min) & (B <= B2_max)
     H2_fit = H[filter2]
     B2_fit = B[filter2]
@@ -154,16 +154,16 @@ for i in range(0, len(files), batch_size):
 
     H3_min = 10000.0
     H3_max = 22000.0
-    B3_min = 7.5
-    B3_max = 10.0
+    B3_min = 1.50
+    B3_max = 2.00
     filter3 = (H >= H3_min) & (H <= H3_max) & (B >= B3_min) & (B <= B3_max)
     H3_fit = H[filter3]
     B3_fit = B[filter3]
 
     H4_min = -22000.0
     H4_max = -10000.0
-    B4_min = -10.0
-    B4_max = -7.5
+    B4_min = -2.00
+    B4_max = -1.50
     filter4 = (H >= H4_min) & (H <= H4_max) & (B >= B4_min) & (B <= B4_max)
     H4_fit = H[filter4]
     B4_fit = B[filter4]
