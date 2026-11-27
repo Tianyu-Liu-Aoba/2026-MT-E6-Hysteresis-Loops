@@ -30,8 +30,8 @@ ENs = 1
 
 
 #Sample properties
-a = 0.67e-3/2 #Metres
-b = 4.500e-3/2 #Metres, the secondary coil is a cuboid
+a = 0.67e-3 #Metres
+b = 4.500e-3 #Metres, the secondary coil is a cuboid
 era = 0.005e-3/2
 erb = 0.005e-3/2
 
