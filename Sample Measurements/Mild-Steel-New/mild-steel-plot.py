@@ -27,7 +27,6 @@ ERi = 1
 ELp = 0.05e-2
 ENp = 1
 ENs = 1
-ELp = 0.05e-2
 
 
 #Sample properties
@@ -55,8 +54,8 @@ print(f"Total fractional error: {frac_err_total}")
 #data = pd.read_csv('mu_0-new.csv', index_col='Time', skiprows=[1,2])
 
 #Importing data
-folder_path = Path("D:/Practicals/Part IB-MT/E6/Sample Measurements/Mild-Steel-New")
-files = sorted(folder_path.glob("*.csv"))
+folder_path = Path(__file__).resolve().parent
+files = sorted(folder_path.glob("mild-steel-new_*.csv"))
 batch_size = 1
 
 #Initialising lists to store the results
@@ -69,6 +68,14 @@ reg_err_results = cp.array([])
 m2_results = cp.array([])
 c2_results = cp.array([])
 reg_err_results2 = cp.array([])
+
+m3_results = cp.array([])
+c3_results = cp.array([])
+reg_err_results3 = cp.array([])
+
+m4_results = cp.array([])
+c4_results = cp.array([])
+reg_err_results4 = cp.array([])
 
 for i in range(0, len(files), batch_size):
     batch_files = files[i : i + batch_size]
@@ -134,6 +141,23 @@ for i in range(0, len(files), batch_size):
     H2_fit = H[filter2]
     B2_fit = B[filter2]
 
+    H3_min = 20000.0
+    H3_max = 22000.0
+    B3_min = 2.0
+    B3_max = 2.5
+    filter3 = (H >= H3_min) & (H <= H3_max) & (B >= B3_min) & (B <= B3_max)
+    H3_fit = H[filter3]
+    B3_fit = B[filter3]
+
+    H4_min = -22000.0
+    H4_max = -20000.0
+    B4_min = -2.5
+    B4_max = -2.0
+    filter4 = (H >= H4_min) & (H <= H4_max) & (B >= B4_min) & (B <= B4_max)
+    H4_fit = H[filter4]
+    B4_fit = B[filter4]
+
+
     # Perform a linear fit on the fist linear region
     coeff, error = cp.polyfit(H1_fit,B1_fit,1,cov=True)
     m = coeff[0]
@@ -152,14 +176,33 @@ for i in range(0, len(files), batch_size):
     reg_err2 = error2[0,0]
     reg_err_results2 = cp.append(reg_err2, reg_err_results2)
 
+    #And the third linear region...
+    coeff3, error3 = cp.polyfit(H3_fit,B3_fit,1,cov=True)
+    m3 = coeff3[0]
+    c3 = coeff3[1]
+    m3_results = cp.append(m3, m3_results)
+    c3_results = cp.append(c3, c3_results)
+    reg_err3 = error3[0,0]
+    reg_err_results3 = cp.append(reg_err3, reg_err_results3)
+
+    #And the fourth linear region...
+    coeff4, error4 = cp.polyfit(H4_fit,B4_fit,1,cov=True)
+    m4 = coeff4[0]
+    c4 = coeff4[1]
+    m4_results = cp.append(m4, m4_results)
+    c4_results = cp.append(c4, c4_results)
+    reg_err4 = error4[0,0]
+    reg_err_results4 = cp.append(reg_err4, reg_err_results4)
+
+
     #Only Commenting out these lines for plotting.
     H_plot = H.get()
     B_plot = B.get()
-    # plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
+    plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
 
 #Presenting the results on the loop
 print("Mean area of B-H loop:", cp.mean(area_results).get())
-print("Standard deviation of the mean area of B-H loop:", (cp.std(area_results)/len(area_results)).get())
+print("Standard deviation of the mean area of B-H loop:", (cp.std(area_results)/cp.sqrt(len(area_results))).get())
 
 #Carrying out the error calculation for the gradient and y-intercept
 m_final = cp.mean(m_results)
@@ -174,6 +217,18 @@ reg_err_final2 = cp.mean(reg_err_results2)
 err_m2 = cp.sqrt(reg_err_final2 + (m_final2.item() * frac_err_total)**2)
 err_c2 = cp.sqrt((cp.std(c2_results)/cp.sqrt(len(c2_results)))**2 + frac_err_total**2)
 
+m_final3 = cp.mean(m3_results)
+c_final3 = cp.mean(c3_results)
+reg_err_final3 = cp.mean(reg_err_results3)
+err_m3 = cp.sqrt(reg_err_final3 + (m_final3.item() * frac_err_total)**2)
+err_c3 = cp.sqrt((cp.std(c3_results)/cp.sqrt(len(c3_results)))**2 + frac_err_total**2)
+
+m_final4 = cp.mean(m4_results)
+c_final4 = cp.mean(c4_results)
+reg_err_final4 = cp.mean(reg_err_results4)
+err_m4 = cp.sqrt(reg_err_final4 + (m_final4.item() * frac_err_total)**2)
+err_c4 = cp.sqrt((cp.std(c4_results)/cp.sqrt(len(c4_results)))**2 + frac_err_total**2)
+
 mplot = m_final.item()
 cplot = c_final.item()
 
@@ -183,33 +238,50 @@ print(f"c = {c_final.get()} ± {err_c.get()}")
 print(f"m2 = {m_final2.get()} ± {err_m2.get()}")
 print(f"mu2 = {m_final2.get()/mu0} ± {err_m2.get()/mu0}")
 print(f"c2 = {c_final2.get()} ± {err_c2.get()}")
-
+print(f"m3 = {m_final3.get()} ± {err_m3.get()}")
+print(f"mu3 = {m_final3.get()/mu0} ± {err_m3.get()/mu0}")
+print(f"c3 = {c_final3.get()} ± {err_c3.get()}")
 def linear_fit(x, a, b):
     return a * x + b
 
-# p1 = (H1_min, linear_fit(H1_min, mplot, cplot))
-# p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
-# p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
-# p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
-# plt.axline(p1, p2, label='Linear fit', color='red')
-# plt.axline(p3, p4, label='Linear fit', color='orange')
-# #plt.title('Channel B vs Channel A')
-# plt.xlabel(r'$H$ ($Am^{-1}$)')
-# plt.ylabel(r'$B$ ($T$)')
-# # plt.legend()
-# # plt.grid()
-# plt.savefig('Mild-Steel.png', dpi=600)
-# # #plt.show()
+p1 = (H1_min, linear_fit(H1_min, mplot, cplot))
+p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
+p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
+p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
+p5 = (H3_min, linear_fit(H3_min, m_final3.get(), c_final3.get()))
+p6 = (H3_max, linear_fit(H3_max, m_final3.get(), c_final3.get()))
+p7 = (H4_min, linear_fit(H4_min, m_final4.get(), c_final4.get()))
+p8 = (H4_max, linear_fit(H4_max, m_final4.get(), c_final4.get()))
+plt.axline(p1, p2, label='Linear fit', color='red')
+plt.axline(p3, p4, label='Linear fit', color='orange')
+plt.axline(p5, p6, label='Linear fit', color='pink')
+plt.axline(p7, p8, label='Linear fit', color='pink')
+#plt.title('Channel B vs Channel A')
+plt.xlabel(r'$H$ ($Am^{-1}$)')
+plt.ylabel(r'$B$ ($T$)')
+# plt.legend()
+# plt.grid()
+plt.savefig('Mild-Steel.png', dpi=600)
+# #plt.show()
 
 savedata = pd.DataFrame({
     'area': [cp.mean(area_results).get()],
-    'std_area': [(cp.std(area_results)/len(area_results)).get()],
+    'std_area': [(cp.std(area_results)/cp.sqrt(len(area_results))).get()],
     'mu': [m_final.get()/mu0],
     'mu_err': [err_m.get()/mu0],
     'c': [c_final.get()],
     'mu2': [m_final2.get()/mu0],
     'mu2_err': [err_m2.get()/mu0],
-    'c2': [c_final2.get()]
-})
+    'c2': [c_final2.get()],
+    'mu3': [m_final3.get()/mu0],
+    'mu3_err': [err_m3.get()/mu0],
+    'c3': [c_final3.get()],
+    'c3_err': [err_c3.get()],
+    'm4': [m_final4.get()],
+    'mu4': [m_final4.get()/mu0],
+    'mu4_err': [err_m4.get()/mu0],
+    'c4': [c_final4.get()],
+    'c4_err': [err_c4.get()]
+    })
 
 savedata.to_csv('Mild-Steel-results.csv', index=False)

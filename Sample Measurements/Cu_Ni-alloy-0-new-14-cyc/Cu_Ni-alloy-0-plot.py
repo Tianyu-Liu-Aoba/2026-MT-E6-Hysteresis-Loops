@@ -27,7 +27,6 @@ ERi = 1
 ELp = 0.05e-2
 ENp = 1
 ENs = 1
-ELp = 0.05e-2
 
 
 #Sample properties
@@ -55,7 +54,7 @@ print(f"Total fractional error: {frac_err_total}")
 #data = pd.read_csv('mu_0-new.csv', index_col='Time', skiprows=[1,2])
 
 #Importing data, REMEMBER TO CHANGE THE PATH TO FOLDER
-folder_path = Path("D:/Practicals/Part IB-MT/E6/Sample Measurements/Cu_Ni-alloy-0-new-14-cyc")
+folder_path = Path(__file__).resolve().parent
 files = sorted(folder_path.glob("*.csv"))
 batch_size = 1
 
@@ -79,9 +78,9 @@ for i in range(0, len(files), batch_size):
     )
 
     #Channel A (Vx) is in volts, and Channel B (Vy) is in millivolts in the mu_0 plot
-    Vx_raw = cp.asarray(data['Channel A'].to_numpy())
-    Vy_raw = cp.asarray(data['Channel B'].to_numpy()/1000)
-    time_raw = cp.asarray(data['Time'].to_numpy()/1000)
+    Vx_raw = cp.asarray(pd.to_numeric(data['Channel A'], errors='coerce').to_numpy())
+    Vy_raw = cp.asarray(pd.to_numeric(data['Channel B'], errors='coerce').to_numpy()/1000)
+    time_raw = cp.asarray(pd.to_numeric(data['Time'], errors='coerce').to_numpy()/1000)
 
     valid = cp.isfinite(Vx_raw) & cp.isfinite(Vy_raw)
     Vx = Vx_raw[valid]
@@ -159,7 +158,7 @@ for i in range(0, len(files), batch_size):
 
 #Presenting the results on the loop
 print("Mean area of B-H loop:", cp.mean(area_results).get())
-print("Standard deviation of the mean area of B-H loop:", (cp.std(area_results)/len(area_results)).get())
+print("Standard error of the mean area of B-H loop:", (cp.std(area_results)/cp.sqrt(len(area_results))).get())
 
 #Carrying out the error calculation for the gradient and y-intercept
 m_final = cp.mean(m_results)
@@ -204,7 +203,7 @@ def linear_fit(x, a, b):
 
 savedata = pd.DataFrame({
     'area': [cp.mean(area_results).get()],
-    'std_area': [(cp.std(area_results)/len(area_results)).get()],
+    'std_area': [(cp.std(area_results)/cp.sqrt(len(area_results))).get()],
     'mu': [m_final.get()/mu0],
     'mu_err': [err_m.get()/mu0],
     'c': [c_final.get()],
