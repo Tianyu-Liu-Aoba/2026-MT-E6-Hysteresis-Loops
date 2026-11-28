@@ -55,9 +55,11 @@ print(f"Total fractional error: {frac_err_total}")
 #data = pd.read_csv('mu_0-new.csv', index_col='Time', skiprows=[1,2])
 
 #Importing data
-folder_path = Path("D:/Practicals/Part IB-MT/E6/Cu_Ni-alloy-new")
+folder_path = Path("D:/Practicals/Part IB-MT/E6/Sample Measurements/Cu_Ni-alloy-new")
 files = sorted(folder_path.glob("*.csv"))
-batch_size = 5
+batch_size = 1
+
+m_list = []
 
 for i in range(0, len(files), batch_size):
     batch_files = files[i : i + batch_size]
@@ -89,6 +91,7 @@ for i in range(0, len(files), batch_size):
     m_plot = m.get()
     c_plot = c.get()
 
+    m_list.append(m_plot)
     m_err = np.sqrt(error[0,0] + (m_plot * frac_err_total)**2)
     #m_err = np.sqrt( m * frac_err_total**2)
     print(f"Linear fit: y = ({m_plot} ± {m_err})x + ({c_plot} ± {np.sqrt(error[1,1])})")
@@ -98,16 +101,19 @@ for i in range(0, len(files), batch_size):
     def linear_fit(x, a, b):
         return a * x + b
 
+mu = np.mean(m_list)
+mu_err = np.sqrt(np.var(m_list) + (mu * frac_err_total)**2)
+print(f"mu_0: {mu/mu0} ± {mu_err/mu0}")
 
-    p1 = (H_plot.min(), linear_fit(H_plot.min(), m_plot, c_plot))
-    p2 = (H_plot.max(), linear_fit(H_plot.max(), m_plot, c_plot))
-    plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
-    plt.axline(p1, p2, label='Linear fit', color='red')
-#plt.plot(xdata, linear_fit(xdata, m, c), label='Linear fit', color='red')
-#plt.title('Channel B vs Channel A')
-plt.xlabel(r'$H$ ($Am^{-1}$)')
-plt.ylabel(r'$B$ ($T$)')
-#plt.legend()
-#plt.grid()
-plt.savefig('Cu-Ni-alloy-cupy.png', dpi=600)
-#plt.show()
+#     p1 = (H_plot.min(), linear_fit(H_plot.min(), m_plot, c_plot))
+#     p2 = (H_plot.max(), linear_fit(H_plot.max(), m_plot, c_plot))
+#     plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
+#     plt.axline(p1, p2, label='Linear fit', color='red')
+# #plt.plot(xdata, linear_fit(xdata, m, c), label='Linear fit', color='red')
+# #plt.title('Channel B vs Channel A')
+# plt.xlabel(r'$H$ ($Am^{-1}$)')
+# plt.ylabel(r'$B$ ($T$)')
+# #plt.legend()
+# #plt.grid()
+# plt.savefig('Cu-Ni-alloy-cupy.png', dpi=600)
+# #plt.show()
