@@ -55,7 +55,7 @@ print(f"Total fractional error: {frac_err_total}")
 
 #Importing data, REMEMBER TO CHANGE THE PATH TO FOLDER
 folder_path = Path(__file__).resolve().parent
-files = sorted(folder_path.glob("*.csv"))
+files = sorted(folder_path.glob("Cu_Ni-alloy-0-new-14-cyc_*.csv"))
 batch_size = 1
 
 #Initialising lists to store the results
