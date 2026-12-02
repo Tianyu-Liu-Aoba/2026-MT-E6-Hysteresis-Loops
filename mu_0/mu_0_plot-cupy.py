@@ -12,7 +12,7 @@ mu0 = 4 * np.pi * 1e-7 #H/m, permeability of free space
 #Global Variables
 Rp = 2.1035 #Ohms
 Rs = 988.9e3 #Ohms
-C = 499.95e-9 # Farads
+C = 449.95e-9 # Farads
 Ri = 14.920e3 #Ohms
 Np = 400 #Turns
 Ns = 500 #turns
@@ -83,15 +83,15 @@ def linear_fit(x, a, b):
 savedata = pd.DataFrame([{'mu_0': m_plot, 'err_mu_0': m_err, 'c': c_plot}, {'err_c': np.sqrt(error[1,1])}])
 savedata.to_csv('mu_0-new-results.csv', index=False)
 
-# p1 = (H_plot.min(), linear_fit(H_plot.min(), m_plot, c_plot))
-# p2 = (H_plot.max(), linear_fit(H_plot.max(), m_plot, c_plot))
-# plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
-# plt.axline(p1, p2, label='Linear fit', color='red')
-# #plt.plot(xdata, linear_fit(xdata, m, c), label='Linear fit', color='red')
-# #plt.title('Channel B vs Channel A')
-# plt.xlabel(r'$H$ ($Am^{-1}$)')
-# plt.ylabel(r'$B$ ($T$)')
-# #plt.legend()
-# #plt.grid()
-# plt.savefig('mu_0_plot-new-HB-cupy.png', dpi=600)
-# #plt.show()
+p1 = (H_plot.min(), linear_fit(H_plot.min(), m_plot, c_plot))
+p2 = (H_plot.max(), linear_fit(H_plot.max(), m_plot, c_plot))
+plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
+plt.axline(p1, p2, label='Linear fit', color='red')
+#plt.plot(xdata, linear_fit(xdata, m, c), label='Linear fit', color='red')
+#plt.title('Channel B vs Channel A')
+plt.xlabel(r'$H$ ($Am^{-1}$)')
+plt.ylabel(r'$B$ ($T$)')
+#plt.legend()
+#plt.grid()
+plt.savefig('mu_0_plot-new-HB-cupy.png', dpi=600)
+#plt.show()

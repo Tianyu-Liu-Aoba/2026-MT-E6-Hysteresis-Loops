@@ -13,7 +13,7 @@ mu0 = 4 * np.pi * 1e-7 #H/m, permeability of free space
 #Global Variables
 Rp = 2.1035 #Ohms
 Rs = 988.9e3 #Ohms
-C = 499.95e-9 # Farads
+C = 449.95e-9 # Farads
 Ri = 14.920e3 #Ohms
 Np = 400 #Turns
 Ns = 500 #turns

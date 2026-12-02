@@ -13,7 +13,7 @@ mu0 = 4 * np.pi * 1e-7 #H/m, permeability of free space
 #Global Variables
 Rp = 2.1035 #Ohms
 Rs = 988.9e3 #Ohms
-C = 499.95e-9 # Farads
+C = 449.95e-9 # Farads
 Ri = 14.920e3 #Ohms
 Np = 400 #Turns
 Ns = 500 #turns
@@ -154,7 +154,7 @@ for i in range(0, len(files), batch_size):
     #Only Commenting out these lines for plotting.
     H_plot = H.get()
     B_plot = B.get()
-    # plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
+    plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
 
 #Presenting the results on the loop
 print("Mean area of B-H loop:", cp.mean(area_results).get())
@@ -187,19 +187,19 @@ def linear_fit(x, a, b):
     return a * x + b
 
 #Comment out if not plotting
-# p1 = (H1_min, linear_fit(H1_min, mplot, cplot))
-# p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
-# p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
-# p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
-# plt.axline(p1, p2, label='Linear fit', color='red')
-# plt.axline(p3, p4, label='Linear fit', color='orange')
-# #plt.title('Channel B vs Channel A')
-# plt.xlabel(r'$H$ ($Am^{-1}$)')
-# plt.ylabel(r'$B$ ($T$)')
-# # plt.legend()
-# # plt.grid()
-# plt.savefig('Cu-Ni_alloy-0.png', dpi=600)
-# # #plt.show()
+p1 = (H1_min, linear_fit(H1_min, mplot, cplot))
+p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
+p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
+p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
+plt.axline(p1, p2, label='Linear fit', color='red')
+plt.axline(p3, p4, label='Linear fit', color='orange')
+#plt.title('Channel B vs Channel A')
+plt.xlabel(r'$H$ ($Am^{-1}$)')
+plt.ylabel(r'$B$ ($T$)')
+# plt.legend()
+# plt.grid()
+plt.savefig('Cu-Ni_alloy-0.png', dpi=600)
+# #plt.show()
 
 savedata = pd.DataFrame({
     'area': [cp.mean(area_results).get()],

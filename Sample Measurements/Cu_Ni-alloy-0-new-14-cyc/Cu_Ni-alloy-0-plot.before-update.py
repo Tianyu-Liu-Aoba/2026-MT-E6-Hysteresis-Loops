@@ -13,7 +13,7 @@ mu0 = 4 * np.pi * 1e-7 #H/m, permeability of free space
 #Global Variables
 Rp = 2.1035 #Ohms
 Rs = 988.9e3 #Ohms
-C = 499.95e-9 # Farads
+C = 449.95e-9 # Farads
 Ri = 14.920e3 #Ohms
 Np = 400 #Turns
 Ns = 500 #turns
@@ -154,7 +154,7 @@ for i in range(0, len(files), batch_size):
     H4_min = -22000.0
     H4_max = -10000.0
     B4_min = -0.20
-    B4_max = -0.15
+    B4_max = -0.10
     filter4 = (H >= H4_min) & (H <= H4_max) & (B >= B4_min) & (B <= B4_max)
     H4_fit = H[filter4]
     B4_fit = B[filter4]
@@ -200,7 +200,7 @@ for i in range(0, len(files), batch_size):
     #Only Commenting out these lines for plotting.
     H_plot = H.get()
     B_plot = B.get()
-    # plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
+    plt.scatter(H_plot, B_plot, s=1, label='Channel B vs Channel A', color='blue')
 
 #Presenting the results on the loop
 print("Mean area of B-H loop:", cp.mean(area_results).get())
@@ -245,25 +245,25 @@ def linear_fit(x, a, b):
     return a * x + b
 
 #Comment out if not plotting
-# p1 = (H1_min, linear_fit(H1_min, mplot, cplot))
-# p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
-# p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
-# p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
-# p5 = (H3_min, linear_fit(H3_min, m_final3.get(), c_final3.get()))
-# p6 = (H3_max, linear_fit(H3_max, m_final3.get(), c_final3.get()))
-# p7 = (H4_min, linear_fit(H4_min, m_final4.get(), c_final4.get()))
-# p8 = (H4_max, linear_fit(H4_max, m_final4.get(), c_final4.get()))
-# plt.axline(p1, p2, label='Linear fit', color='red')
-# plt.axline(p3, p4, label='Linear fit', color='orange')
-# plt.axline(p5, p6, label='Linear fit', color='pink')
-# plt.axline(p7, p8, label='Linear fit', color='pink')
-# #plt.title('Channel B vs Channel A')
-# plt.xlabel(r'$H$ ($Am^{-1}$)')
-# plt.ylabel(r'$B$ ($T$)')
-# # plt.legend()
-# # plt.grid()
-# plt.savefig('Cu-Ni_alloy-0.png', dpi=600)
-# # #plt.show()
+p1 = (H1_min, linear_fit(H1_min, mplot, cplot))
+p2 = (H1_max, linear_fit(H1_max, mplot, cplot))
+p3 = (H2_min, linear_fit(H2_min, m_final2.get(), c_final2.get()))
+p4 = (H2_max, linear_fit(H2_max, m_final2.get(), c_final2.get()))
+p5 = (H3_min, linear_fit(H3_min, m_final3.get(), c_final3.get()))
+p6 = (H3_max, linear_fit(H3_max, m_final3.get(), c_final3.get()))
+p7 = (H4_min, linear_fit(H4_min, m_final4.get(), c_final4.get()))
+p8 = (H4_max, linear_fit(H4_max, m_final4.get(), c_final4.get()))
+plt.axline(p1, p2, label='Linear fit', color='red')
+plt.axline(p3, p4, label='Linear fit', color='orange')
+plt.axline(p5, p6, label='Linear fit', color='pink')
+plt.axline(p7, p8, label='Linear fit', color='pink')
+#plt.title('Channel B vs Channel A')
+plt.xlabel(r'$H$ ($Am^{-1}$)')
+plt.ylabel(r'$B$ ($T$)')
+# plt.legend()
+# plt.grid()
+plt.savefig('Cu-Ni_alloy-0.png', dpi=600)
+# #plt.show()
 
 savedata = pd.DataFrame({
     'area': [cp.mean(area_results).get()],

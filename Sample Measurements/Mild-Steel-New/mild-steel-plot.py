@@ -13,7 +13,7 @@ mu0 = 4 * np.pi * 1e-7 #H/m, permeability of free space
 #Global Variables
 Rp = 2.1035 #Ohms
 Rs = 988.9e3 #Ohms
-C = 499.95e-9 # Farads
+C = 449.95e-9 # Farads
 Ri = 14.920e3 #Ohms
 Np = 400 #Turns
 Ns = 500 #turns
@@ -135,15 +135,15 @@ for i in range(0, len(files), batch_size):
 
     H2_min = -10000.0
     H2_max = 000.0
-    B2_min = -1.0
-    B2_max = 1.0
+    B2_min = -0.5
+    B2_max = 0.5
     filter2 = (H >= H2_min) & (H <= H2_max) & (B >= B2_min) & (B <= B2_max)
     H2_fit = H[filter2]
     B2_fit = B[filter2]
 
     H3_min = 20000.0
     H3_max = 22000.0
-    B3_min = 2.0
+    B3_min = 1.8
     B3_max = 2.5
     filter3 = (H >= H3_min) & (H <= H3_max) & (B >= B3_min) & (B <= B3_max)
     H3_fit = H[filter3]
@@ -152,7 +152,7 @@ for i in range(0, len(files), batch_size):
     H4_min = -22000.0
     H4_max = -20000.0
     B4_min = -2.5
-    B4_max = -2.0
+    B4_max = -1.8
     filter4 = (H >= H4_min) & (H <= H4_max) & (B >= B4_min) & (B <= B4_max)
     H4_fit = H[filter4]
     B4_fit = B[filter4]
