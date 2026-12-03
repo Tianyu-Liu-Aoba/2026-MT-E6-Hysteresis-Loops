@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="560" viewBox="0 0 1000 560">
+  <title>concentric_coils_diagram.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="concentric-coils">
+    </g>
+    <g id="primary-circuit">
+    </g>
+    <g id="projection-lines">
+    </g>
+    <g>
+    </g>
+    <g>
+    </g>
+    <g>
+    </g>
+    <g>
+    </g>
+    <g>
+      <g>
+        <circle cx="492.626" cy="195.426" r="170" fill="none" stroke="#111111" stroke-width="3"/>
+        <circle cx="492.626" cy="195.426" r="115" fill="none" stroke="#111111" stroke-width="3"/>
+        <circle cx="492.625" cy="195.426" r="38" fill="#080808" stroke="#080808" stroke-width="2"/>
+        <polyline points="492.625,25.426 230.625,25.426 230.625,70.426" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="212.625" y="70.426" width="36" height="68" fill="#ffffff" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="230.625" y1="138.426" x2="230.625" y2="213.426" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="230.625" cy="235.426" r="22" fill="#ffffff" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M218.625 235.426 C222.625 225.426 226.625 225.426 230.625 235.426 C234.625 245.426 238.625 245.426 242.625 235.426" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="230.625,257.426 230.625,365.426 492.625,365.426" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="492.625" y1="25.426" x2="492.625" y2="510.426" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 9"/>
+        <line x1="454.625" y1="195.426" x2="454.625" y2="407.426" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 9"/>
+        <line x1="377.625" y1="195.426" x2="377.625" y2="440.426" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 9"/>
+        <line x1="322.625" y1="195.426" x2="322.625" y2="495.426" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 9"/>
+        <line x1="457.625" y1="390.426" x2="489.625" y2="390.426" fill="#000000" stroke="#111111" stroke-width="2"/>
+        <rect id="clip-path-7" x="455.226" y="384.426" width="12" height="12" fill="none"/>
+        <polyline points="466.026,386.226 457.626,390.426 466.026,394.626" fill="none" stroke="#111111" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect id="clip-path-8" x="480.025" y="384.426" width="12" height="12" fill="none"/>
+        <polyline points="481.225,386.226 489.625,390.426 481.225,394.626" fill="none" stroke="#111111" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round"/>
+        <text transform="matrix(1 0 0 1 473.625 415.426)" x="0" y="0" xml:space="preserve" font-family="&apos;EB Garamond&apos;, serif" font-size="22" font-style="italic" fill="#111111" text-anchor="middle"><tspan x="0" y="0">r</tspan><tspan dy="5" font-size="16">m</tspan></text>
+        <line x1="380.625" y1="430.426" x2="489.625" y2="430.426" fill="#000000" stroke="#111111" stroke-width="2"/>
+        <rect id="clip-path-9" x="378.226" y="424.426" width="12" height="12" fill="none"/>
+        <polyline points="389.026,426.226 380.626,430.426 389.026,434.626" fill="none" stroke="#111111" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect id="clip-path-10" x="480.025" y="424.426" width="12" height="12" fill="none"/>
+        <polyline points="481.225,426.226 489.625,430.426 481.225,434.626" fill="none" stroke="#111111" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round"/>
+        <text transform="matrix(1 0 0 1 434.625 463.426)" x="0" y="0" xml:space="preserve" font-family="&apos;EB Garamond&apos;, serif" font-size="24" font-style="italic" fill="#111111" text-anchor="middle"><tspan x="0" y="0">r</tspan><tspan dy="5" font-size="17">s</tspan></text>
+        <line x1="325.625" y1="485.426" x2="489.625" y2="485.426" fill="#000000" stroke="#111111" stroke-width="2"/>
+        <rect id="clip-path-11" x="323.226" y="479.426" width="12" height="12" fill="none"/>
+        <polyline points="334.026,481.226 325.626,485.426 334.026,489.626" fill="none" stroke="#111111" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect id="clip-path-12" x="480.025" y="479.426" width="12" height="12" fill="none"/>
+        <polyline points="481.225,481.226 489.625,485.426 481.225,489.626" fill="none" stroke="#111111" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round"/>
+        <text transform="matrix(1 0 0 1 407.625 523.426)" x="0" y="0" xml:space="preserve" font-family="&apos;EB Garamond&apos;, serif" font-size="25" font-style="italic" fill="#111111" text-anchor="middle"><tspan x="0" y="0">r</tspan><tspan dy="6" font-size="18">p</tspan></text>
+        <text transform="matrix(1 0 0 1 184.625 113.426)" x="0" y="0" xml:space="preserve" font-family="&apos;EB Garamond&apos;, serif" font-size="26" font-style="italic" fill="#111111" text-anchor="middle"><tspan x="0" y="0">R</tspan><tspan dy="5" font-size="18">p</tspan></text>
+        <text transform="matrix(1 0 0 1 110.523 113.643)" x="0" y="0" xml:space="preserve" font-family="&apos;EB Garamond&apos;, serif" font-size="26" font-style="italic" fill="#111111" text-anchor="middle"><tspan x="0" y="0">V</tspan><tspan dy="5" font-size="18">x</tspan></text>
+        <line x1="630.626" y1="90.426" x2="697.626" y2="90.426" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="607.626" y1="195.426" x2="702.626" y2="195.426" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="520.625,220.426 627.626,323.426 712.626,323.426" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text transform="matrix(1 0 0 1 717.626 98.426)" x="0" y="0" xml:space="preserve" font-family="&apos;EB Garamond&apos;, serif" font-size="25" fill="#111111"><tspan x="0" y="0">Primary Coil</tspan></text>
+        <text transform="matrix(1 0 0 1 720.626 203.426)" x="0" y="0" xml:space="preserve" font-family="&apos;EB Garamond&apos;, serif" font-size="25" fill="#111111"><tspan x="0" y="0">Secondary Coil</tspan></text>
+        <text transform="matrix(1 0 0 1 727.626 331.426)" x="0" y="0" xml:space="preserve" font-family="&apos;EB Garamond&apos;, serif" font-size="25" fill="#111111"><tspan x="0" y="0">Material of Interest</tspan></text>
+        <circle cx="111.122" cy="106.718" r="22.448" fill="none" stroke="#111111" stroke-width="3" stroke-miterlimit="10"/>
+        <line x1="111.122" y1="84.269" x2="111.122" y2="56.515" fill="none" stroke="#111111" stroke-width="3" stroke-miterlimit="10"/>
+        <line x1="109.679" y1="56.515" x2="230.625" y2="56.515" fill="none" stroke="#111111" stroke-width="3" stroke-miterlimit="10"/>
+        <line x1="111.122" y1="129.166" x2="110.749" y2="168.879" fill="none" stroke="#111111" stroke-width="3" stroke-miterlimit="10"/>
+        <line x1="110.764" y1="167.299" x2="230.625" y2="167.299" fill="none" stroke="#111111" stroke-width="3" stroke-miterlimit="10"/>
+      </g>
+    </g>
+  </g>
+</svg>

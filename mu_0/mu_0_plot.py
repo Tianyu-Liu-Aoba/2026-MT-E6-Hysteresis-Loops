@@ -37,15 +37,16 @@ popt, pcov = curve_fit(linear_fit, H, B)
 a, b = popt
 err = np.sqrt(np.diag(pcov))
 print(f"Linear fit: y = ({a} ± {err[0]})x + ({b} ± {err[1]})")
+print
 
 
 
-plt.scatter(H, B, label='Channel B vs Channel A', color='blue')
-plt.plot(xdata, linear_fit(xdata, a, b), label='Linear fit', color='red')
-plt.title('Channel B vs Channel A')
-plt.xlabel('Channel A (V)')
-plt.ylabel('Channel B (mV)')
-plt.legend()
-plt.grid()
-plt.savefig('mu_0_plot-new-HB.png', dpi=600)
-#plt.show()
+# plt.scatter(H, B, label='Channel B vs Channel A', color='blue')
+# plt.plot(xdata, linear_fit(xdata, a, b), label='Linear fit', color='red')
+# plt.title('Channel B vs Channel A')
+# plt.xlabel('Channel A (V)')
+# plt.ylabel('Channel B (mV)')
+# plt.legend()
+# plt.grid()
+# plt.savefig('mu_0_plot-new-HB.png', dpi=600)
+# #plt.show()
